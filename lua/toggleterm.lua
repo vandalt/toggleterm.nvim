@@ -138,7 +138,7 @@ local function on_term_open()
 end
 
 function M.exec_command(args, count)
-  vim.validate({ args = { args, "string" } })
+  vim.validate("args", args, "string")
   if not args:match("cmd") then
     return utils.notify(
       "TermExec requires a cmd specified using the syntax cmd='ls -l' e.g. TermExec cmd='ls -l'",
@@ -146,15 +146,14 @@ function M.exec_command(args, count)
     )
   end
   local parsed = require("toggleterm.commandline").parse(args)
-  vim.validate({
-    cmd = { parsed.cmd, "string" },
-    size = { parsed.size, "number", true },
-    dir = { parsed.dir, "string", true },
-    direction = { parsed.direction, "string", true },
-    name = { parsed.name, "string", true },
-    go_back = { parsed.go_back, "boolean", true },
-    open = { parsed.open, "boolean", true },
-  })
+
+  vim.validate("cmd", parsed.cmd, "string")
+  vim.validate("size", parsed.size, "number")
+  vim.validate("vim", parsed.direction, "string")
+  vim.validate("name", parsed.name, "string", true )
+  vim.validate("go_back", parsed.go_back, "boolean", true )
+  vim.validate("open", parsed.open, "boolean", true )
+
   M.exec(
     parsed.cmd,
     count,
@@ -177,17 +176,17 @@ end
 --- @param open boolean? whether or not to open terminal window
 --- @param use_bracketed_paste boolean? whether or not to use bracketed paste mode for send
 function M.exec(cmd, num, size, dir, direction, name, go_back, open, use_bracketed_paste)
-  vim.validate({
-    cmd = { cmd, "string" },
-    num = { num, "number", true },
-    size = { size, "number", true },
-    dir = { dir, "string", true },
-    direction = { direction, "string", true },
-    name = { name, "string", true },
-    go_back = { go_back, "boolean", true },
-    open = { open, "boolean", true },
-    use_bracketed_paste = { use_bracketed_paste, "boolean", true },
-  })
+
+  vim.validate("cmd", cmd, "string" )
+  vim.validate("num", num, "number", true )
+  vim.validate("size", size, "number", true )
+  vim.validate("dir", dir, "string", true )
+  vim.validate("direction", direction, "string", true )
+  vim.validate("name", name, "string", true )
+  vim.validate("go_back", go_back, "boolean", true )
+  vim.validate("open", open, "boolean", true )
+  vim.validate("use_bracketed_paste", use_bracketed_paste, "boolean", true )
+
   num = (num and num >= 1) and num or terms.get_toggled_id()
   open = open == nil or open
   local term = terms.get_or_create_term(num, dir, direction, name)
@@ -210,11 +209,10 @@ function M.send_lines_to_terminal(selection_type, trim_spaces, cmd_data, use_bra
   local id = tonumber(cmd_data.args) or 1
   trim_spaces = trim_spaces == nil or trim_spaces
 
-  vim.validate({
-    selection_type = { selection_type, "string", true },
-    trim_spaces = { trim_spaces, "boolean", true },
-    terminal_id = { id, "number", true },
-  })
+  vim.validate("selection_type", selection_type, "string", true )
+  vim.validate("trim_spaces", trim_spaces, "boolean", true )
+  vim.validate("terminal_id", id, "number", true )
+
 
   local current_window = api.nvim_get_current_win() -- save current window
 
@@ -263,24 +261,24 @@ end
 
 function M.new_command(args)
   local parsed = commandline.parse(args)
-  vim.validate({
-    size = { parsed.size, "number", true },
-    dir = { parsed.dir, "string", true },
-    direction = { parsed.direction, "string", true },
-    name = { parsed.name, "string", true },
-  })
+
+  vim.validate("size", parsed.size, "number", true )
+  vim.validate("dir", parsed.dir, "string", true )
+  vim.validate("direction", parsed.direction, "string", true )
+  vim.validate("name", parsed.name, "string", true )
+
   if parsed.size then parsed.size = tonumber(parsed.size) end
   M.new(parsed.size, parsed.dir, parsed.direction, parsed.name)
 end
 
 function M.toggle_command(args, count)
   local parsed = commandline.parse(args)
-  vim.validate({
-    size = { parsed.size, "number", true },
-    dir = { parsed.dir, "string", true },
-    direction = { parsed.direction, "string", true },
-    name = { parsed.name, "string", true },
-  })
+
+  vim.validate("size", parsed.size, "number", true )
+  vim.validate("dir", parsed.dir, "string", true )
+  vim.validate("direction", parsed.direction, "string", true )
+  vim.validate("name", parsed.name, "string", true )
+
   if parsed.size then parsed.size = tonumber(parsed.size) end
   M.toggle(count, parsed.size, parsed.dir, parsed.direction, parsed.name)
 end
